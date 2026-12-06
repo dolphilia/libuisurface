@@ -1,5 +1,11 @@
 @PACKAGE_INIT@
 include(CMakeFindDependencyMacro)
+if(@UISURFACE_WAYLAND@)
+    find_dependency(PkgConfig)
+    if(NOT TARGET PkgConfig::UISURFACE_WAYLAND_CLIENT)
+        pkg_check_modules(UISURFACE_WAYLAND_CLIENT REQUIRED IMPORTED_TARGET wayland-client>=1.13)
+    endif()
+endif()
 if(@UISURFACE_MACOS@ AND NOT TARGET libcocoa::libcocoa)
     find_dependency(libcocoa CONFIG)
 endif()
