@@ -1,0 +1,7 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+if(@UISURFACE_MACOS@ AND NOT TARGET libcocoa::libcocoa)
+    find_dependency(libcocoa CONFIG)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/uisurfaceTargets.cmake")
+check_required_components(uisurface)
